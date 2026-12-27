@@ -1,0 +1,12 @@
+[
+  { "id": "action-1", "version": 1, "type": "orders.list.open", "payload": { "status": "cancelled", "cancelledWithinHours": 24 } },
+  { "id": "action-1", "version": 1, "type": "orders.filters.update", "expectedContextVersion": 1, "payload": { "createdOn": "today", "customerName": null } },
+  { "id": "action-1", "version": 1, "type": "orders.detail.open", "payload": { "orderId": 42, "orderNumber": "ORD-1042" } },
+  { "id": "action-1", "version": 1, "type": "orders.edit.open", "payload": { "orderId": 42, "orderNumber": "ORD-1042" } },
+  { "id": "action-1", "version": 1, "type": "orders.discount.prepare", "payload": { "orderId": 42, "orderNumber": "ORD-1042", "currentDiscount": 150, "proposedDiscount": 350, "currency": "TRY" } },
+  { "id": "action-1", "version": 1, "type": "products.list.open", "payload": { "category": "Elektronik", "isActive": true, "stockStatus": "outOfStock", "minPrice": 100 } },
+  { "id": "action-1", "version": 1, "type": "products.filters.update", "expectedContextVersion": 1, "payload": { "maxPrice": 5000, "minPrice": null } },
+  { "id": "action-1", "version": 1, "type": "products.detail.open", "payload": { "productId": 1, "name": "Kablosuz Kulaklık" } },
+  { "id": "action-1", "version": 1, "type": "products.edit.open", "payload": { "productId": 1, "name": "Kablosuz Kulaklık" } },
+  { "id": "action-1", "version": 1, "type": "products.price.prepare", "payload": { "productId": 1, "name": "Kablosuz Kulaklık", "currentPrice": 1349.9, "proposedPrice": 1500 } }
+]

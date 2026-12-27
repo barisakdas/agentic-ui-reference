@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/AgenticUI.Api/AgenticUI.Api.csproj" />
+    <Project Path="src/backend/AgenticUI.Application/AgenticUI.Application.csproj" />
+    <Project Path="src/backend/AgenticUI.Domain/AgenticUI.Domain.csproj" />
+    <Project Path="src/backend/AgenticUI.Infrastructure/AgenticUI.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgenticUI.IntegrationTests/AgenticUI.IntegrationTests.csproj" />
+    <Project Path="tests/AgenticUI.UnitTests/AgenticUI.UnitTests.csproj" />
+  </Folder>
+</Solution>

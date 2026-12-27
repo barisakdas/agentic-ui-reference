@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/backend/Dockerfile
+    # Without an .env file the application starts with the mock AI provider.
+    env_file:
+      - path: .env
+        required: false
+
+  web:
+    build: src/frontend
+    depends_on:
+      - api
+    # Only reachable from this machine, because the demo has no authentication.
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"

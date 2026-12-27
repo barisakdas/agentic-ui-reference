@@ -1,0 +1,13 @@
+{
+  "id": "command-1",
+  "status": "pending_approval",
+  "type": "orders.discount.apply",
+  "payload": { "orderId": 42, "amountMinor": 20000, "currency": "TRY" },
+  "preview": [
+    { "label": "Sipariş", "value": "ORD-1042" },
+    { "label": "Ek indirim", "value": "200,00 TRY" },
+    { "label": "Toplam indirim", "value": "150,00 TRY → 350,00 TRY" },
+    { "label": "Ödenecek tutar", "value": "4.600,00 TRY → 4.400,00 TRY" }
+  ],
+  "expiresAt": "2026-12-28T09:05:00Z"
+}

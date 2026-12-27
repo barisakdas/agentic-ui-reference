@@ -111,6 +111,24 @@ public class CatalogApiTests
         Assert.Equal(1500, (await client.GetJsonAsync(url)).GetProperty("price").GetDecimal());
     }
 
+    /// <summary>
+    /// A website can point its own domain at 127.0.0.1 (DNS rebinding) and would then share an origin with this API.
+    /// The Host header still carries that domain, so checking it keeps such a site out.
+    /// </summary>
+    [Theory]
+    [InlineData("localhost:8080", HttpStatusCode.OK)]
+    [InlineData("127.0.0.1:8080", HttpStatusCode.OK)]
+    [InlineData("[::1]:8080", HttpStatusCode.OK)]
+    [InlineData("evil.example", HttpStatusCode.BadRequest)]
+    [InlineData("localhost.evil.example", HttpStatusCode.BadRequest)]
+    public async Task Only_local_host_names_are_accepted(string host, HttpStatusCode expected)
+    {
+        using var factory = new ApiFactory();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/orders/42");
+        request.Headers.Host = host;
+        Assert.Equal(expected, (await factory.CreateClient().SendAsync(request)).StatusCode);
+    }
+
     [Fact]
     public async Task Unknown_records_return_404()
     {

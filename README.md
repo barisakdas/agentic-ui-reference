@@ -463,6 +463,7 @@ To use them in another project, copy the folders to its `.claude/skills`. The ru
 - There is no tool or action that accepts a URL, JavaScript, SQL or an HTTP request. Handlers build routes from validated ids and filters.
 - Tools cannot write. A malicious customer or product name could at most make the model open another registered screen, prepare a form or propose a command. The user still has to save or approve.
 - The session cookie that binds approvals is HttpOnly and SameSite=Strict, so another site cannot confirm a command.
+- The API answers only requests addressed to `localhost`, `127.0.0.1` or `[::1]`. This stops a website that points its own domain at your machine (DNS rebinding). To use another host name, set the `AllowedHosts` environment variable.
 - Model text is rendered as plain text.
 - Provider errors are logged on the server, and the user gets a general message.
 - Records the model reads through the query tools are sent to the configured provider. Consider this before using real data.

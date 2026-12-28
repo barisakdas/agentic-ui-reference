@@ -77,6 +77,20 @@ public class CatalogApiTests
         Assert.Equal(HttpStatusCode.BadRequest, (await factory.CreateClient().GetAsync(url)).StatusCode);
     }
 
+    [Theory]
+    [InlineData("createdFrom=0001-01-01", "")]
+    [InlineData("createdTo=9999-12-31", "")]
+    [InlineData("cancelledFrom=0001-01-01", "status=cancelled")]
+    [InlineData("cancelledTo=9999-12-31", "status=cancelled")]
+    public async Task Earliest_and_latest_dates_do_not_exclude_any_order(string dateFilter, string equivalentFilter)
+    {
+        using var factory = new ApiFactory();
+        var client = factory.CreateClient();
+        var expected = Total(await client.GetJsonAsync($"/api/orders?{equivalentFilter}"));
+        Assert.True(expected > 0);
+        Assert.Equal(expected, Total(await client.GetJsonAsync($"/api/orders?{dateFilter}")));
+    }
+
     [Fact]
     public async Task Order_update_is_saved_and_business_rules_are_enforced()
     {

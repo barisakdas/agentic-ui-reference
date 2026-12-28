@@ -67,13 +67,13 @@ const approvalLabels: Record<Approval['state'], string> = {
 const badgeTones = {
   success: 'bg-emerald-950 text-emerald-400',
   danger: 'bg-red-950 text-red-300',
-  neutral: 'bg-neutral-700 text-neutral-200',
+  neutral: 'bg-navy-700 text-slate-200',
 }
 
 function InspectorCard({ badge, tone, children }: { badge: string; tone: keyof typeof badgeTones; children: ReactNode }) {
   return (
-    <section aria-label="Agent Inspector" className="rounded-xl bg-neutral-900 p-4 text-sm text-neutral-100">
-      <header className="flex items-center justify-between border-b border-neutral-700 pb-3">
+    <section aria-label="Agent Inspector" className="rounded-lg bg-navy-900 p-4 text-sm text-slate-100">
+      <header className="flex items-center justify-between border-b border-navy-700 pb-3">
         <h3 className="font-semibold">Agent Inspector</h3>
         <span className={`rounded-full px-2 py-0.5 text-xs ${badgeTones[tone]}`}>{badge}</span>
       </header>
@@ -85,14 +85,14 @@ function InspectorCard({ badge, tone, children }: { badge: string; tone: keyof t
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs text-neutral-400">{label}</dt>
+      <dt className="text-xs text-slate-400">{label}</dt>
       <dd className="mt-1 space-y-2 wrap-anywhere">{children}</dd>
     </div>
   )
 }
 
-const Code = ({ children }: { children: ReactNode }) => <code className="block w-fit rounded bg-neutral-800 px-1.5 py-0.5 text-xs font-semibold">{children}</code>
+const Code = ({ children }: { children: ReactNode }) => <code className="block w-fit rounded bg-navy-700 px-1.5 py-0.5 text-xs font-semibold">{children}</code>
 
 const Json = ({ value }: { value: unknown }) => (
-  <pre className="overflow-x-auto rounded-lg bg-neutral-700/60 p-3 text-xs leading-relaxed">{JSON.stringify(value, null, 2)}</pre>
+  <pre className="overflow-x-auto rounded-md bg-navy-800 p-3 text-xs leading-relaxed">{JSON.stringify(value, null, 2)}</pre>
 )

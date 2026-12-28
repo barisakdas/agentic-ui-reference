@@ -31,7 +31,7 @@ export function ProductListPage() {
       </PageHeader>
       <Card className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3 p-4">
         <TextFilter label="Ürün adı veya SKU" value={filters.name ?? ''} onCommit={(name) => update({ name })} />
-        <Field label="Kategori">
+        <Field label="Kategori" active={!!filters.category}>
           <select className={inputClass} value={filters.category ?? ''} onChange={(e) => update({ category: e.target.value || undefined })}>
             <option value="">Tümü</option>
             {[...new Set([...(categories.data ?? []), ...(filters.category ? [filters.category] : [])])].map((category) => (
@@ -39,7 +39,7 @@ export function ProductListPage() {
             ))}
           </select>
         </Field>
-        <Field label="Satış durumu">
+        <Field label="Satış durumu" active={filters.isActive !== undefined}>
           <select
             className={inputClass}
             value={filters.isActive === undefined ? '' : String(filters.isActive)}
@@ -50,7 +50,7 @@ export function ProductListPage() {
             <option value="false">Pasif</option>
           </select>
         </Field>
-        <Field label="Stok durumu">
+        <Field label="Stok durumu" active={!!filters.stockStatus}>
           <select className={inputClass} value={filters.stockStatus ?? ''} onChange={(e) => update({ stockStatus: (e.target.value || undefined) as ProductFilters['stockStatus'] })}>
             <option value="">Tümü</option>
             <option value="inStock">Stokta var</option>
@@ -77,9 +77,9 @@ export function ProductListPage() {
 function ProductTable({ products }: { products: Product[] }) {
   if (products.length === 0) return <p className="p-6 text-sm text-slate-500">Bu ölçütlere uyan ürün yok.</p>
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto rounded-t-lg">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 text-xs text-slate-500">
+        <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
           <tr>
             {['Ürün', 'SKU', 'Kategori', 'Durum'].map((h) => (
               <th key={h} className="px-4 py-2.5 font-medium">{h}</th>
@@ -92,7 +92,7 @@ function ProductTable({ products }: { products: Product[] }) {
           {products.map((product) => (
             <tr key={product.id} className="hover:bg-slate-50">
               <td className="px-4 py-2.5">
-                <Link className="font-medium text-blue-700 hover:underline" to={productPaths.detail(product.id)}>{product.name}</Link>
+                <Link className="font-medium text-accent-700 hover:underline" to={productPaths.detail(product.id)}>{product.name}</Link>
               </td>
               <td className="px-4 py-2.5 whitespace-nowrap text-slate-600">{product.sku}</td>
               <td className="px-4 py-2.5">{product.category}</td>

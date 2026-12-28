@@ -27,35 +27,45 @@ export function OrderListPage() {
   const update = (changes: Partial<OrderFilters> & { page?: number }) =>
     setParams(withFilters('', { ...filters, ...changes }).slice(1))
 
+  const hasDateRange = !!(filters.createdFrom || filters.createdTo || filters.cancelledFrom || filters.cancelledTo)
+
   return (
     <>
       <PageHeader title="Siparişler">
         <Button onClick={() => setParams('')}>Filtreleri temizle</Button>
       </PageHeader>
-      <Card className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3 p-4">
-        <TextFilter label="Sipariş numarası" value={filters.orderNumber ?? ''} onCommit={(orderNumber) => update({ orderNumber })} />
-        <TextFilter label="Müşteri adı" value={filters.customerName ?? ''} onCommit={(customerName) => update({ customerName })} />
-        <Field label="Sipariş durumu">
-          <select className={inputClass} value={filters.status ?? ''} onChange={(e) => update({ status: (e.target.value || undefined) as OrderFilters['status'] })}>
-            <option value="">Tümü</option>
-            {orderStatuses.map((status) => (
-              <option key={status} value={status}>{orderStatusLabels[status].label}</option>
-            ))}
-          </select>
-        </Field>
-        <Field label="İptal zamanı">
-          <CancellationWindow value={filters.cancelledWithinHours} onChange={(cancelledWithinHours) => update({ cancelledWithinHours })} />
-        </Field>
-        <Field label="Oluşturulma günü">
-          <select className={inputClass} value={filters.createdOn ?? ''} onChange={(e) => update({ createdOn: (e.target.value || undefined) as OrderFilters['createdOn'] })}>
-            <option value="">Tümü</option>
-            <option value="today">Bugün</option>
-          </select>
-        </Field>
-        <DateFilter label="Oluşturulma, başlangıç" value={filters.createdFrom} onChange={(createdFrom) => update({ createdFrom })} />
-        <DateFilter label="Oluşturulma, bitiş" value={filters.createdTo} onChange={(createdTo) => update({ createdTo })} />
-        <DateFilter label="İptal, başlangıç" value={filters.cancelledFrom} onChange={(cancelledFrom) => update({ cancelledFrom })} />
-        <DateFilter label="İptal, bitiş" value={filters.cancelledTo} onChange={(cancelledTo) => update({ cancelledTo })} />
+      <Card className="mb-4 p-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-3">
+          <TextFilter label="Sipariş numarası" value={filters.orderNumber ?? ''} onCommit={(orderNumber) => update({ orderNumber })} />
+          <TextFilter label="Müşteri adı" value={filters.customerName ?? ''} onCommit={(customerName) => update({ customerName })} />
+          <Field label="Sipariş durumu" active={!!filters.status}>
+            <select className={inputClass} value={filters.status ?? ''} onChange={(e) => update({ status: (e.target.value || undefined) as OrderFilters['status'] })}>
+              <option value="">Tümü</option>
+              {orderStatuses.map((status) => (
+                <option key={status} value={status}>{orderStatusLabels[status].label}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="İptal zamanı" active={!!filters.cancelledWithinHours}>
+            <CancellationWindow value={filters.cancelledWithinHours} onChange={(cancelledWithinHours) => update({ cancelledWithinHours })} />
+          </Field>
+          <Field label="Oluşturulma günü" active={!!filters.createdOn}>
+            <select className={inputClass} value={filters.createdOn ?? ''} onChange={(e) => update({ createdOn: (e.target.value || undefined) as OrderFilters['createdOn'] })}>
+              <option value="">Tümü</option>
+              <option value="today">Bugün</option>
+            </select>
+          </Field>
+        </div>
+        {/* Opens by itself when a date is set, so a range chosen by the agent is never hidden. */}
+        <details open={hasDateRange} className="mt-3">
+          <summary className="w-fit cursor-pointer rounded text-xs font-medium text-accent-700 focus-visible:outline-2 focus-visible:outline-accent-700">Tarih aralığı</summary>
+          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
+            <DateFilter label="Oluşturulma, başlangıç" value={filters.createdFrom} onChange={(createdFrom) => update({ createdFrom })} />
+            <DateFilter label="Oluşturulma, bitiş" value={filters.createdTo} onChange={(createdTo) => update({ createdTo })} />
+            <DateFilter label="İptal, başlangıç" value={filters.cancelledFrom} onChange={(cancelledFrom) => update({ cancelledFrom })} />
+            <DateFilter label="İptal, bitiş" value={filters.cancelledTo} onChange={(cancelledTo) => update({ cancelledTo })} />
+          </div>
+        </details>
       </Card>
       <Card>
         {query.data && !query.isError ? (
@@ -73,7 +83,7 @@ export function OrderListPage() {
 
 function DateFilter({ label, value, onChange }: { label: string; value?: string; onChange: (value?: string) => void }) {
   return (
-    <Field label={label}>
+    <Field label={label} active={!!value}>
       <input type="date" className={inputClass} value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} />
     </Field>
   )
@@ -97,9 +107,9 @@ function CancellationWindow({ value, onChange }: { value?: number; onChange: (ho
 export function OrderTable({ orders }: { orders: Order[] }) {
   if (orders.length === 0) return <p className="p-6 text-sm text-slate-500">Bu ölçütlere uyan sipariş yok.</p>
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto rounded-t-lg">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 text-xs text-slate-500">
+        <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
           <tr>
             {['Sipariş', 'Müşteri', 'Durum', 'Oluşturulma', 'İptal'].map((h) => (
               <th key={h} className="px-4 py-2.5 font-medium">{h}</th>
@@ -111,7 +121,7 @@ export function OrderTable({ orders }: { orders: Order[] }) {
           {orders.map((order) => (
             <tr key={order.id} className="hover:bg-slate-50">
               <td className="px-4 py-2.5 whitespace-nowrap">
-                <Link className="font-medium text-blue-700 hover:underline" to={orderPaths.detail(order.id)}>{order.orderNumber}</Link>
+                <Link className="font-medium text-accent-700 hover:underline" to={orderPaths.detail(order.id)}>{order.orderNumber}</Link>
               </td>
               <td className="px-4 py-2.5">{order.customerName}</td>
               <td className="px-4 py-2.5"><OrderStatusBadge order={order} /></td>

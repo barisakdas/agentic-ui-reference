@@ -78,7 +78,7 @@ function ProductForm({ product }: { product: Product }) {
         </Field>
         <Field label="Fiyat (TRY)">
           <input
-            className={`${inputClass} ${draft && dirty ? 'border-amber-500 bg-amber-50' : ''}`}
+            className={`${inputClass} ${draft && dirty ? 'border-amber-500! bg-amber-50!' : ''}`}
             type="number" step="0.01" required value={form.price}
             onChange={(e) => setForm({ ...form, price: e.target.value })}
           />

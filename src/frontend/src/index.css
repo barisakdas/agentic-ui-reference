@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@theme {
+  --color-accent-50: #eaf6f4;
+  --color-accent-100: #cfe9e5;
+  --color-accent-700: #0f766e;
+  --color-accent-800: #115e59;
+  --color-navy-700: #2b4562;
+  --color-navy-800: #1d344e;
+  --color-navy-900: #12263a;
+}
+
+@layer base {
+  input[type="checkbox"] {
+    accent-color: var(--color-accent-700);
+  }
+}

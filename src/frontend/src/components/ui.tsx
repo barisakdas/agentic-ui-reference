@@ -1,17 +1,17 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 
 export const inputClass =
-  'w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-2 focus:outline-blue-700/30 disabled:bg-slate-100 disabled:text-slate-500'
+  'w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-accent-700 focus:outline-2 focus:outline-accent-700/30 disabled:bg-slate-100 disabled:text-slate-500'
 
 export function Button({ variant = 'secondary', className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' }) {
   const colors =
     variant === 'primary'
-      ? 'bg-blue-700 text-white hover:bg-blue-800'
+      ? 'bg-accent-700 text-white hover:bg-accent-800'
       : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
   return (
     <button
       type="button"
-      className={`rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-50 ${colors} ${className}`}
+      className={`rounded-md px-3 py-1.5 text-sm font-medium transition-[background-color,scale] duration-150 active:scale-[0.97] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700 disabled:cursor-not-allowed disabled:opacity-50 ${colors} ${className}`}
       {...props}
     />
   )
@@ -20,7 +20,7 @@ export function Button({ variant = 'secondary', className = '', ...props }: Butt
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-balance text-slate-900">{title}</h1>
       <div className="flex gap-2">{children}</div>
     </header>
   )
@@ -30,9 +30,10 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
   return <section className={`rounded-lg border border-slate-200 bg-white ${className}`}>{children}</section>
 }
 
-export function Field({ label, children }: { label: string; children: ReactNode }) {
+/** `active` marks a filter that narrows the list, so a filter set by the agent is easy to spot. */
+export function Field({ label, active, children }: { label: string; active?: boolean; children: ReactNode }) {
   return (
-    <label className="block min-w-0 text-xs font-medium text-slate-600">
+    <label className={`block min-w-0 text-xs font-medium ${active ? 'text-accent-800 *:[input,select]:border-accent-700 *:[input,select]:bg-accent-50' : 'text-slate-600'}`}>
       <span className="mb-1 block">{label}</span>
       {children}
     </label>
@@ -113,7 +114,7 @@ export function TextFilter({ label, value, type = 'text', onCommit }: { label: s
   }, [draft, value, onCommit])
 
   return (
-    <Field label={label}>
+    <Field label={label} active={value !== ''}>
       <input className={inputClass} type={type} min={type === 'number' ? 0 : undefined} value={draft} onChange={(e) => setDraft(e.target.value)} />
     </Field>
   )

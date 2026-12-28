@@ -45,7 +45,7 @@ public sealed class OrderQueries(IAppDbContext db, BusinessCalendar calendar)
         if (filter.CreatedOn is RelativeDay.Today)
         {
             var from = calendar.StartOfDayUtc(calendar.Today);
-            var until = calendar.StartOfDayUtc(calendar.Today.AddDays(1));
+            var until = calendar.StartOfNextDayUtc(calendar.Today);
             query = query.Where(o => o.CreatedAt >= from && o.CreatedAt < until);
         }
         if (filter.CreatedFrom is { } createdFrom)
@@ -55,7 +55,7 @@ public sealed class OrderQueries(IAppDbContext db, BusinessCalendar calendar)
         }
         if (filter.CreatedTo is { } createdTo)
         {
-            var until = calendar.StartOfDayUtc(createdTo.AddDays(1));
+            var until = calendar.StartOfNextDayUtc(createdTo);
             query = query.Where(o => o.CreatedAt < until);
         }
         if (filter.CancelledFrom is { } cancelledFrom)
@@ -65,7 +65,7 @@ public sealed class OrderQueries(IAppDbContext db, BusinessCalendar calendar)
         }
         if (filter.CancelledTo is { } cancelledTo)
         {
-            var until = calendar.StartOfDayUtc(cancelledTo.AddDays(1));
+            var until = calendar.StartOfNextDayUtc(cancelledTo);
             query = query.Where(o => o.CancelledAt < until);
         }
         if (filter.CancelledWithinHours is { } hours)

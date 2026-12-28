@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { describeResult } from '../../agentic-ui/feedback/describeResult'
+import { Icon } from '../../components/Icon'
 import { Badge, Button, inputClass } from '../../components/ui'
 import { AgentInspector } from './AgentInspector'
 import { ApprovalCard } from './ApprovalCard'
@@ -33,42 +34,52 @@ export function AssistantPanel() {
   }
 
   return (
-    <aside aria-label="AI Assistant" className="flex w-96 shrink-0 flex-col border-l border-slate-200 bg-white">
+    <aside aria-label="AI Assistant" className="flex shrink-0 flex-col border-slate-200 bg-white max-md:h-1/2 max-md:border-t md:w-80 md:border-l lg:w-96">
       <header className="space-y-3 border-b border-slate-200 p-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">AI Assistant</h2>
-          <Button aria-label="Paneli kapat" onClick={() => setPanelOpen(false)}>Kapat</Button>
+        <div className="flex items-center gap-2">
+          <Icon name="assistant" className="size-4 text-accent-700" />
+          <h2 className="shrink-0 text-sm font-semibold">AI Assistant</h2>
+          <span className="min-w-0 truncate">
+            {info && (info.isMock ? <Badge tone="warning">Mock AI, gerçek model değil</Badge> : <Badge>{info.model ?? info.provider}</Badge>)}
+          </span>
+          <button type="button" aria-label="Paneli kapat" title="Paneli kapat" onClick={() => setPanelOpen(false)} className="-my-2 -mr-2 ml-auto rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-accent-700">
+            <Icon name="close" />
+          </button>
         </div>
-        {info && (info.isMock ? <Badge tone="warning">Mock AI, gerçek model değil</Badge> : <Badge>{info.model ?? info.provider}</Badge>)}
         <fieldset>
           <legend className="sr-only">Çalışma modu</legend>
           <div className="grid grid-cols-2 gap-1 rounded-md bg-slate-100 p-1">
             {modes.map(({ value, label }) => (
-              <label key={value} className="cursor-pointer rounded px-2 py-1 text-center text-xs font-medium text-slate-600 has-checked:bg-white has-checked:text-slate-900 has-focus-visible:outline-2 has-focus-visible:outline-blue-700">
+              <label key={value} className="cursor-pointer rounded px-2 py-1 text-center text-xs font-medium text-slate-600 has-checked:bg-white has-checked:text-slate-900 has-checked:shadow-xs has-focus-visible:outline-2 has-focus-visible:outline-accent-700">
                 <input type="radio" name="mode" className="sr-only" checked={mode === value} onChange={() => setMode(value)} />
                 {label}
               </label>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">{modes.find((m) => m.value === mode)?.hint}</p>
         </fieldset>
-        <label className="flex items-center gap-2 text-xs text-slate-700">
-          <input type="checkbox" checked={inspectorOpen} onChange={(e) => setInspectorOpen(e.target.checked)} />
-          Agent Inspector
-        </label>
+        <div className="flex items-start justify-between gap-4 text-xs">
+          <p className="text-pretty text-slate-600">{modes.find((m) => m.value === mode)?.hint}</p>
+          <label className="flex shrink-0 items-center gap-1.5 text-slate-700">
+            <input type="checkbox" checked={inspectorOpen} onChange={(e) => setInspectorOpen(e.target.checked)} />
+            Agent Inspector
+          </label>
+        </div>
       </header>
 
       <div role="log" aria-live="polite" className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.length === 0 && (
-          <ul className="space-y-2">
-            {info?.suggestions.map((suggestion) => (
-              <li key={suggestion}>
-                <button type="button" onClick={() => setText(suggestion)} className="w-full rounded-md border border-slate-200 px-3 py-2 text-left text-sm text-slate-700 hover:border-blue-700">
-                  {suggestion}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <>
+            <p className="text-sm text-slate-600">Bir örnek seç veya isteğini yaz.</p>
+            <ul className="space-y-2">
+              {info?.suggestions.map((suggestion) => (
+                <li key={suggestion}>
+                  <button type="button" onClick={() => setText(suggestion)} className="w-full rounded-md border border-slate-200 px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:border-accent-700 hover:bg-accent-50 focus-visible:outline-2 focus-visible:outline-accent-700">
+                    {suggestion}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         {messages.map((message, index) => (
           <div key={message.id} ref={index === lastRequestIndex ? lastRequest : undefined} className="scroll-mt-4">
@@ -99,7 +110,7 @@ interface MessageProps {
 
 function Message({ message, showInspector, onConfirm, onDecide }: MessageProps) {
   if (message.role === 'user')
-    return <p className="ml-8 rounded-lg bg-blue-700 px-3 py-2 text-sm wrap-anywhere text-white">{message.text}</p>
+    return <p className="ml-auto w-fit max-w-[88%] rounded-lg bg-navy-800 px-3 py-2 text-sm wrap-anywhere text-white">{message.text}</p>
 
   const succeeded = message.phase === 'done' && message.results?.length && message.results.every((r) => r.status === 'succeeded')
   return (

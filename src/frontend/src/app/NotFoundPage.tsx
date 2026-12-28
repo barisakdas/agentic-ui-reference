@@ -7,7 +7,7 @@ export function NotFoundPage() {
   return (
     <>
       <PageHeader title="Sayfa bulunamadı" />
-      <Link className="text-sm text-blue-700 underline" to="/">Panele dön</Link>
+      <Link className="text-sm text-accent-700 underline" to="/">Panele dön</Link>
     </>
   )
 }

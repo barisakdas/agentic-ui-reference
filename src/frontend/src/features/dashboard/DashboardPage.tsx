@@ -33,17 +33,17 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader title="Panel" />
-      <ul className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3">
+      <ul className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-3">
         {stats.map(({ label, value, to }) => (
           <li key={label}>
-            <Link to={to} className="block h-full rounded-lg border border-slate-200 bg-white p-4 hover:border-blue-700">
-              <span className="block text-2xl font-semibold tabular-nums">{value}</span>
-              <span className="mt-1 block text-xs text-slate-600">{label}</span>
+            <Link to={to} className="flex h-full flex-col justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-accent-700 focus-visible:outline-2 focus-visible:outline-accent-700">
+              <span className="text-sm text-pretty text-slate-600">{label}</span>
+              <span className="text-3xl font-semibold tracking-tight tabular-nums">{value}</span>
             </Link>
           </li>
         ))}
       </ul>
-      <h2 className="mb-3 text-sm font-semibold">Son siparişler</h2>
+      <h2 className="mb-3 font-semibold">Son siparişler</h2>
       <Card>
         <OrderTable orders={data.recentOrders} />
       </Card>

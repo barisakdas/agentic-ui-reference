@@ -75,7 +75,7 @@ function OrderForm({ order }: { order: Order }) {
         </Field>
         <Field label={`İndirim (${order.currency})`}>
           <input
-            className={`${inputClass} ${draft && dirty ? 'border-amber-500 bg-amber-50' : ''}`}
+            className={`${inputClass} ${draft && dirty ? 'border-amber-500! bg-amber-50!' : ''}`}
             type="number" step="0.01" required disabled={order.isClosed}
             value={form.discountAmount}
             onChange={(e) => setForm({ ...form, discountAmount: e.target.value })}
